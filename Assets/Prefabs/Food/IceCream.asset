@@ -20,7 +20,7 @@ MonoBehaviour:
   - Dessert
   - MilkProduct
   isJoker: 0
-  isTimeBonus: 1
+  isTimeBonus: 0
   timeToAdd: 10
   isTrash: 0
   monsterFormSprite: {fileID: -5926482715036976269, guid: c072a6c82250f7b428e092fcc10475b9, type: 3}
