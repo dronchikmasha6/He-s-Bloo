@@ -20,3 +20,7 @@ MonoBehaviour:
   - Sweet
   - Fruit
   isJoker: 0
+  isTimeBonus: 0
+  timeToAdd: 10
+  isTrash: 0
+  monsterFormSprite: {fileID: -2478638733577581378, guid: d7e1632709063024bbd3026e28771530, type: 3}

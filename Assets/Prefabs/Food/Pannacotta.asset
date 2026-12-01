@@ -18,7 +18,9 @@ MonoBehaviour:
   - Sweet
   - White
   - Dessert
+  - MilkProduct
   isJoker: 0
   isTimeBonus: 0
   timeToAdd: 10
   isTrash: 0
+  monsterFormSprite: {fileID: -4340782314915446541, guid: 4212da02bb065f34a8f8a24dd10a5f74, type: 3}

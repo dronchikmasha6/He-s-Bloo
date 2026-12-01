@@ -19,3 +19,7 @@ MonoBehaviour:
   - Yellow
   - Salt
   isJoker: 0
+  isTimeBonus: 0
+  timeToAdd: 10
+  isTrash: 0
+  monsterFormSprite: {fileID: 13940657531780629, guid: 0217a696d5e924a4d84c4f0c5636e477, type: 3}

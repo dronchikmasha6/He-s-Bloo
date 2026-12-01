@@ -19,3 +19,7 @@ MonoBehaviour:
   - Meat
   - Salt
   isJoker: 0
+  isTimeBonus: 0
+  timeToAdd: 10
+  isTrash: 0
+  monsterFormSprite: {fileID: -1086494398883407744, guid: 4ea4251eecf4f0b4d9f72fc8cd21fda5, type: 3}

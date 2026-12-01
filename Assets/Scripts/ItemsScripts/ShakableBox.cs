@@ -29,6 +29,35 @@ public class ShakeableBox : MonoBehaviour
         spriteRenderer = GetComponent<SpriteRenderer>();
 
         if (closedBoxSprite != null) spriteRenderer.sprite = closedBoxSprite;
+
+        StartCoroutine(IdleShakeRoutine());
+    }
+
+    private IEnumerator IdleShakeRoutine()
+    {
+        while (true)
+        {
+            yield return new WaitForSeconds(5f);
+
+            if (!isDragging && !isOpened)
+            {
+                StartCoroutine(DoShakeAnimation());
+            }
+        }
+    }
+
+    private IEnumerator DoShakeAnimation()
+    {
+        Quaternion originalRotation = transform.localRotation;
+
+        for (int i = 0; i < 3; i++)
+        {
+            transform.localRotation = originalRotation * Quaternion.Euler(0, 0, 10f);
+            yield return new WaitForSeconds(0.05f);
+            transform.localRotation = originalRotation * Quaternion.Euler(0, 0, -10f);
+            yield return new WaitForSeconds(0.05f);
+        }
+        transform.localRotation = originalRotation;
     }
 
     private void Update()
@@ -82,28 +111,54 @@ public class ShakeableBox : MonoBehaviour
         if (openBoxSprite != null && spriteRenderer != null)
             spriteRenderer.sprite = openBoxSprite;
 
-        if (ItemSpawner.Instance != null && bonusItems.Count > 0)
+        if (ItemSpawner.Instance == null)
         {
-            ItemData randomBonus = bonusItems[Random.Range(0, bonusItems.Count)];
-
-            Vector3 spawnPos = transform.position + Vector3.down * 1.5f;
-            GameObject newObj = Instantiate(ItemSpawner.Instance.universalItemPrefab, spawnPos, Quaternion.identity);
-
-            DraggableItem draggable = newObj.GetComponent<DraggableItem>();
-            if (draggable != null)
-            {
-                draggable.SetupItem(randomBonus);
-                draggable.SetDepth(Random.Range(10, 20));
-            }
-
-            if (AudioManager.Instance != null)
-            {
-                AudioManager.Instance.PlaySFX(AudioManager.Instance.boxShakeSound);
-                AudioManager.Instance.PlaySFX(AudioManager.Instance.popSound);
-            }
+            Debug.LogError("ItemSpawner не найден на сцене!");
         }
+        else if (bonusItems == null || bonusItems.Count == 0)
+        {
+            Debug.LogError("В коробке пустой список Bonus Items! Добавь туда Джокера, Часы и Ботинок.");
+        }
+        else
+        {
+            List<ItemData> validBonuses = bonusItems.FindAll(x => x != null);
 
-        StartCoroutine(DestroyBox());
+            if (validBonuses.Count > 0)
+            {
+                ItemData randomBonus = validBonuses[Random.Range(0, validBonuses.Count)];
+                Debug.Log("КОРОБКА: Выпал предмет - " + randomBonus.itemName);
+
+                Vector3 spawnPos = transform.position + Vector3.down * 2f;
+                GameObject newObj = Instantiate(ItemSpawner.Instance.universalItemPrefab, spawnPos, Quaternion.identity);
+
+                DraggableItem draggable = newObj.GetComponent<DraggableItem>();
+                if (draggable != null)
+                {
+                    draggable.SetupItem(randomBonus);
+                    draggable.SetDepth(150);
+                }
+
+                Rigidbody2D rb = newObj.GetComponent<Rigidbody2D>();
+                if (rb != null)
+                {
+                    rb.bodyType = RigidbodyType2D.Kinematic;
+                    rb.gravityScale = 0f;
+                }
+
+                if (AudioManager.Instance != null)
+                {
+                    AudioManager.Instance.PlaySFX(AudioManager.Instance.boxShakeSound);
+                    AudioManager.Instance.PlaySFX(AudioManager.Instance.popSound);
+                }
+            }
+            else
+            {
+                Debug.LogError("ОШИБКА: В списке Bonus Items только пустые ячейки (None)!");
+            }
+
+
+            StartCoroutine(DestroyBox());
+        }
     }
 
     private IEnumerator DestroyBox()

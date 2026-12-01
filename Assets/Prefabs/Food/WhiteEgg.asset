@@ -17,3 +17,7 @@ MonoBehaviour:
   tags:
   - White
   isJoker: 0
+  isTimeBonus: 0
+  timeToAdd: 10
+  isTrash: 0
+  monsterFormSprite: {fileID: 8062397587282193654, guid: cca824e25c57d854180991c28f50d6ce, type: 3}

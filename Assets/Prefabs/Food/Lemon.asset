@@ -19,3 +19,7 @@ MonoBehaviour:
   - Yellow
   - Fruit
   isJoker: 0
+  isTimeBonus: 0
+  timeToAdd: 10
+  isTrash: 0
+  monsterFormSprite: {fileID: 4073777382269992483, guid: 20325fa0559835e418042dc0b35bbb7e, type: 3}

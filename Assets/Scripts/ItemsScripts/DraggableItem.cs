@@ -36,6 +36,13 @@ public class DraggableItem : MonoBehaviour
 
     public void SetupItem(ItemData newData)
     {
+        // ЗАЩИТА: Если данные пустые, ничего не делаем и пишем ошибку
+        if (newData == null)
+        {
+            Debug.LogError("ПОПЫТКА НАСТРОИТЬ ПРЕДМЕТ С ПУСТЫМИ ДАННЫМИ (ItemData = null)!");
+            return;
+        }
+
         itemData = newData;
         if (spriteRenderer != null) spriteRenderer.sprite = newData.icon;
 
@@ -127,7 +134,6 @@ public class DraggableItem : MonoBehaviour
         if (spriteRenderer != null)
         {
             spriteRenderer.sortingOrder = originalSortingOrder;
-
             if (GetComponent<SpoiledItem>() == null)
                 spriteRenderer.color = originalColor;
         }
@@ -149,9 +155,6 @@ public class DraggableItem : MonoBehaviour
             }
         }
 
-        if (!fed)
-        {
-            startPosition = transform.position;
-        }
+        if (!fed) startPosition = transform.position;
     }
 }

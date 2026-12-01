@@ -6,7 +6,7 @@ public class AudioManager : MonoBehaviour
 
     [Header("Audio Sources")]
     public AudioSource sfxSource;
-    public AudioSource musicSource;
+    public AudioSource tickSource;
 
     [Header("Audio Clips")]
     public AudioClip chewSound;
@@ -19,6 +19,11 @@ public class AudioManager : MonoBehaviour
     public AudioClip boxShakeSound;
     public AudioClip badFoodSound;
 
+    [Header("Новые звуки (Бонусы и Время)")]
+    public AudioClip jokerSound;
+    public AudioClip timeBonusSound;
+    public AudioClip timerTickSound;
+
     private void Awake()
     {
         if (Instance == null) Instance = this;
@@ -30,6 +35,24 @@ public class AudioManager : MonoBehaviour
         if (clip != null && sfxSource != null)
         {
             sfxSource.PlayOneShot(clip);
+        }
+    }
+
+    public void StartTickSound()
+    {
+        if (tickSource != null && timerTickSound != null && !tickSource.isPlaying)
+        {
+            tickSource.clip = timerTickSound;
+            tickSource.loop = true;
+            tickSource.Play();
+        }
+    }
+
+    public void StopTickSound()
+    {
+        if (tickSource != null && tickSource.isPlaying)
+        {
+            tickSource.Stop();
         }
     }
 }

@@ -11,19 +11,9 @@ public class RecipeManager : MonoBehaviour
     public int currentMistakes = 0;
     public int maxMistakes = 3;
 
-    [System.Serializable]
-    public class DishRecipe
-    {
-        public string dishName;
-        public Sprite dishIcon;
-        public List<string> requiredTags;
-    }
-
-    [Header("¡‡Á‡ „ÓÚÓ‚˚ı ·Î˛‰")]
-    public List<DishRecipe> dishDatabase;
-
     private List<string> originalRecipeTags = new List<string>();
-    private Sprite lastDishSprite;
+    private List<string> eatenItemsMemory = new List<string>();
+    private Sprite lastTransformSprite;
 
     private void Awake()
     {
@@ -35,16 +25,20 @@ public class RecipeManager : MonoBehaviour
     {
         currentRecipeTags.Clear();
         originalRecipeTags.Clear();
+        eatenItemsMemory.Clear();
         currentMistakes = 0;
 
         List<string> allAvailableTags = new List<string>();
         foreach (var item in ItemSpawner.Instance.allItems)
         {
+            if (item == null || item.tags == null) continue;
             foreach (var tag in item.tags)
             {
                 if (!allAvailableTags.Contains(tag)) allAvailableTags.Add(tag);
             }
         }
+
+        if (allAvailableTags.Count == 0) return;
 
         for (int i = 0; i < recipeComplexity; i++)
         {
@@ -63,9 +57,13 @@ public class RecipeManager : MonoBehaviour
     public bool ProcessItem(DraggableItem item)
     {
         if (GameManager.Instance.currentState != GameState.Playing) return false;
+        if (item == null || item.itemData == null) return false;
+
+        lastTransformSprite = null;
 
         if (item.itemData.isTimeBonus)
         {
+            if (AudioManager.Instance != null) AudioManager.Instance.PlaySFX(AudioManager.Instance.timeBonusSound);
             GameManager.Instance.AddTime(item.itemData.timeToAdd);
             ShowTextSafe("+ TIME", Color.cyan);
             return false;
@@ -82,13 +80,16 @@ public class RecipeManager : MonoBehaviour
         {
             if (currentRecipeTags.Count > 0)
             {
+                if (AudioManager.Instance != null) AudioManager.Instance.PlaySFX(AudioManager.Instance.jokerSound);
                 currentRecipeTags.Clear();
+                lastTransformSprite = item.itemData.monsterFormSprite;
                 ShowTextSafe("JOKER!", Color.magenta);
                 return CompleteRecipe();
             }
             return false;
         }
 
+        // 4. »—œŒ–◊≈ÕÕŒ≈
         if (item.TryGetComponent<SpoiledItem>(out var spoiled) && spoiled.isSpoiled)
         {
             if (AudioManager.Instance != null) AudioManager.Instance.PlaySFX(AudioManager.Instance.badFoodSound);
@@ -96,6 +97,7 @@ public class RecipeManager : MonoBehaviour
             return false;
         }
 
+        // 5. Œ¡€◊Õ€≈ “≈√»
         bool isMatch = false;
         foreach (string requiredTag in currentRecipeTags)
         {
@@ -103,13 +105,18 @@ public class RecipeManager : MonoBehaviour
             {
                 isMatch = true;
                 currentRecipeTags.Remove(requiredTag);
+                eatenItemsMemory.Add(item.itemData.itemName);
+                lastTransformSprite = item.itemData.monsterFormSprite;
                 break;
             }
         }
 
         if (isMatch)
         {
-            if (currentRecipeTags.Count == 0) return CompleteRecipe();
+            if (currentRecipeTags.Count == 0)
+            {
+                return CompleteRecipe();
+            }
             else
             {
                 UpdateRecipeUI();
@@ -127,7 +134,7 @@ public class RecipeManager : MonoBehaviour
     private bool CompleteRecipe()
     {
         if (AudioManager.Instance != null) AudioManager.Instance.PlaySFX(AudioManager.Instance.scoreSound);
-        CheckForDishTransformation();
+
         int pointsEarned = recipeComplexity * 100;
         GameManager.Instance.AddScore(pointsEarned);
         ShowTextSafe($"+{pointsEarned}", Color.green);
@@ -139,38 +146,10 @@ public class RecipeManager : MonoBehaviour
         return true;
     }
 
-    private void CheckForDishTransformation()
+    public Sprite GetLastTransformSprite()
     {
-        lastDishSprite = null;
-        if (dishDatabase == null || dishDatabase.Count == 0) return;
-
-        DishRecipe matchedDish = null;
-        List<string> sortedRecipeTags = new List<string>(originalRecipeTags);
-        sortedRecipeTags.Sort();
-
-        foreach (var dish in dishDatabase)
-        {
-            if (dish.requiredTags.Count == sortedRecipeTags.Count)
-            {
-                List<string> sortedDishTags = new List<string>(dish.requiredTags);
-                sortedDishTags.Sort();
-                bool allMatch = true;
-                for (int i = 0; i < sortedRecipeTags.Count; i++)
-                {
-                    if (sortedRecipeTags[i] != sortedDishTags[i]) { allMatch = false; break; }
-                }
-                if (allMatch) { matchedDish = dish; break; }
-            }
-        }
-
-        if (matchedDish == null)
-        {
-            matchedDish = dishDatabase[Random.Range(0, dishDatabase.Count)];
-        }
-        lastDishSprite = matchedDish.dishIcon;
+        return lastTransformSprite;
     }
-
-    public Sprite GetLastDishSprite() => lastDishSprite;
 
     private void RegisterMistake(string message)
     {

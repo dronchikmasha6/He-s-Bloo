@@ -18,4 +18,9 @@ MonoBehaviour:
   - Meat
   - Salt
   - Brown
+  - Red
   isJoker: 0
+  isTimeBonus: 0
+  timeToAdd: 10
+  isTrash: 0
+  monsterFormSprite: {fileID: 3904415297802814147, guid: 9a54f02f0c30d9442a2bc933dd4b5e7f, type: 3}

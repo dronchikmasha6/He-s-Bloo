@@ -19,3 +19,7 @@ MonoBehaviour:
   - JunkFood
   - Yellow
   isJoker: 0
+  isTimeBonus: 0
+  timeToAdd: 10
+  isTrash: 0
+  monsterFormSprite: {fileID: 7727586964956219572, guid: 22799faec2b34494e9b3bc9b467f41d1, type: 3}

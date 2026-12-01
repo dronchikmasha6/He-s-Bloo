@@ -29,24 +29,23 @@ public class MouthZone : MonoBehaviour
         if (AudioManager.Instance != null) AudioManager.Instance.PlaySFX(AudioManager.Instance.chewSound);
 
         int mistakesBefore = RecipeManager.Instance.currentMistakes;
-        bool isFullRecipe = false;
+        RecipeManager.Instance.ProcessItem(item);
 
-        if (item.itemData != null)
-        {
-            isFullRecipe = RecipeManager.Instance.ProcessItem(item);
-        }
+        bool isError = RecipeManager.Instance.currentMistakes > mistakesBefore;
 
-        if (isFullRecipe)
+        if (isError)
         {
-            MonsterController.Instance.ProcessEating(true, RecipeManager.Instance.GetLastDishSprite());
+            MonsterController.Instance.ProcessEating(false);
         }
         else
         {
-            if (RecipeManager.Instance.currentMistakes > mistakesBefore)
+            Sprite transformSprite = RecipeManager.Instance.GetLastTransformSprite();
+
+            if (transformSprite != null)
             {
-                MonsterController.Instance.ProcessEating(false);
+                MonsterController.Instance.TransformInto(transformSprite);
             }
-            else if (item.itemData != null && !item.itemData.isTrash)
+            else
             {
                 MonsterController.Instance.ProcessChewing();
             }

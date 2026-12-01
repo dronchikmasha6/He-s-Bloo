@@ -19,3 +19,7 @@ MonoBehaviour:
   - MilkProduct
   - Sour
   isJoker: 0
+  isTimeBonus: 0
+  timeToAdd: 10
+  isTrash: 0
+  monsterFormSprite: {fileID: -1795403664145231216, guid: 7a35f10aadb0eeb4c8ed3a4d3168c687, type: 3}

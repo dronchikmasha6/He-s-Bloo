@@ -18,3 +18,7 @@ MonoBehaviour:
   - Pink
   - Meat
   isJoker: 0
+  isTimeBonus: 0
+  timeToAdd: 10
+  isTrash: 0
+  monsterFormSprite: {fileID: 4223241377259386962, guid: 18fe4bb430e2797418f44ce453fe9570, type: 3}

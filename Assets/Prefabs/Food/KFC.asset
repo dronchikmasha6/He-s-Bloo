@@ -20,4 +20,8 @@ MonoBehaviour:
   - JunkFood
   - Spicy
   - Salt
-  isJoker: 1
+  isJoker: 0
+  isTimeBonus: 0
+  timeToAdd: 10
+  isTrash: 0
+  monsterFormSprite: {fileID: 6339423546714556069, guid: 4eb632fbb63ec5c49be22d07b4a5e2c0, type: 3}

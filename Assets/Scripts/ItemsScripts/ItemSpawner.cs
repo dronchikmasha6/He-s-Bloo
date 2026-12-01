@@ -37,7 +37,6 @@ public class ItemSpawner : MonoBehaviour
     private void GenerateGrid()
     {
         availableGridPoints.Clear();
-
         int columns = Mathf.CeilToInt(Mathf.Sqrt(itemsOnScreen));
         int rows = Mathf.CeilToInt((float)itemsOnScreen / columns);
 
@@ -56,7 +55,6 @@ public class ItemSpawner : MonoBehaviour
                 availableGridPoints.Add(worldPos);
             }
         }
-
         availableGridPoints = availableGridPoints.OrderBy(x => Random.value).ToList();
     }
 
@@ -73,14 +71,26 @@ public class ItemSpawner : MonoBehaviour
         if (allItems == null || allItems.Count == 0) return;
         if (availableGridPoints.Count == 0) GenerateGrid();
 
-        ItemData itemToSpawn = allItems[Random.Range(0, allItems.Count)];
+        List<ItemData> validItems = allItems.FindAll(x => x != null);
+        if (validItems.Count == 0)
+        {
+            Debug.LogError("В ItemSpawner нет валидных предметов в списке All Items!");
+            return;
+        }
+
+        ItemData itemToSpawn = validItems[Random.Range(0, validItems.Count)];
 
         Vector3 spawnPos = availableGridPoints[0];
         availableGridPoints.RemoveAt(0);
 
         GameObject newObj = Instantiate(universalItemPrefab, spawnPos, Quaternion.identity);
         DraggableItem draggable = newObj.GetComponent<DraggableItem>();
-        draggable.SetupItem(itemToSpawn);
+
+        if (draggable != null)
+        {
+            draggable.SetupItem(itemToSpawn);
+            draggable.SetDepth(Random.Range(10, 20));
+        }
 
         Rigidbody2D rb = newObj.GetComponent<Rigidbody2D>();
         if (rb != null)
@@ -92,20 +102,12 @@ public class ItemSpawner : MonoBehaviour
         if (Random.value < 0.1f)
         {
             SpoiledItem spoiled = newObj.GetComponent<SpoiledItem>();
-            if (spoiled != null)
-            {
-                spoiled.MakeSpoiled();
-            }
-
-            if (AudioManager.Instance != null) AudioManager.Instance.PlaySFX(AudioManager.Instance.popSound);
-
-            else
-            {
-                Debug.LogError("На префабе UniversalItemPrefab нет компонента SpoiledItem!");
-            }
+            if (spoiled != null) spoiled.MakeSpoiled();
         }
 
-        activeItems.Add(draggable);
+        if (AudioManager.Instance != null) AudioManager.Instance.PlaySFX(AudioManager.Instance.popSound);
+
+        if (draggable != null) activeItems.Add(draggable);
     }
 
     public void OnItemEaten(DraggableItem item)
@@ -117,15 +119,11 @@ public class ItemSpawner : MonoBehaviour
     private void OnDrawGizmosSelected()
     {
         if (Camera.main == null) return;
-
         Gizmos.color = new Color(0, 1, 0, 0.3f);
-
         Vector3 bottomLeft = Camera.main.ViewportToWorldPoint(new Vector3(minX, minY, 10f));
         Vector3 topRight = Camera.main.ViewportToWorldPoint(new Vector3(maxX, maxY, 10f));
-
         Vector3 center = (bottomLeft + topRight) / 2f;
         Vector3 size = topRight - bottomLeft;
-
         Gizmos.DrawWireCube(center, size);
     }
 }

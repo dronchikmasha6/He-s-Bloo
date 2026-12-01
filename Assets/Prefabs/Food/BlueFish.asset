@@ -12,10 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f6737f46b607894e8f3b645134f9cd5, type: 3}
   m_Name: BlueFish
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  itemName: BlueFish
+  itemName: Herring
   icon: {fileID: -3066503393598026269, guid: e609c3a09cfa58e4a8957c9329b6ae46, type: 3}
   tags:
   - Blue
   - Salt
   - Meat
-  isJoker: 1
+  isJoker: 0
+  isTimeBonus: 0
+  timeToAdd: 10
+  isTrash: 0
+  monsterFormSprite: {fileID: 2840194114661285916, guid: 12ce4746a29843a4b8071a4fc034d68e, type: 3}

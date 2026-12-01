@@ -19,3 +19,7 @@ MonoBehaviour:
   - Dessert
   - Brown
   isJoker: 0
+  isTimeBonus: 0
+  timeToAdd: 10
+  isTrash: 0
+  monsterFormSprite: {fileID: -1570746951965938417, guid: e880558a2fc221945ac3ca459305e4c2, type: 3}

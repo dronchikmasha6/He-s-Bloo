@@ -19,3 +19,7 @@ MonoBehaviour:
   - Berry
   - Sweet
   isJoker: 0
+  isTimeBonus: 0
+  timeToAdd: 10
+  isTrash: 0
+  monsterFormSprite: {fileID: 1063056568079412888, guid: f6a91465497adb545bceb86203fb2936, type: 3}

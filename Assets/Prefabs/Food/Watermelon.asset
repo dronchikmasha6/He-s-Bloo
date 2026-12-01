@@ -18,7 +18,8 @@ MonoBehaviour:
   - Green
   - Sweet
   - Berry
-  isJoker: 1
+  isJoker: 0
   isTimeBonus: 0
   timeToAdd: 10
   isTrash: 0
+  monsterFormSprite: {fileID: 6651588366664334058, guid: e3cc7609c55a0114cbecb8dfbb5c34c9, type: 3}

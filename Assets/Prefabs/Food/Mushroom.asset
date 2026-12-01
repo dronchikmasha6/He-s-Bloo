@@ -20,3 +20,4 @@ MonoBehaviour:
   isTimeBonus: 0
   timeToAdd: 10
   isTrash: 0
+  monsterFormSprite: {fileID: 3998976122168363274, guid: 2e737cb6141614b49a3d01a36182213f, type: 3}

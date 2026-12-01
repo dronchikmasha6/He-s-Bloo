@@ -135,15 +135,24 @@ public class UIManager : MonoBehaviour
         {
             timerFillImage.fillAmount = currentTime / maxTime;
 
-            if (currentTime <= 10f)
+            if (currentTime <= 10f && currentTime > 0f)
             {
                 timerFillImage.color = Color.red;
-                if (timerText != null) timerText.color = Color.red;
+                if (timerText != null)
+                {
+                    timerText.color = Color.red;
+                    float pulse = 1f + Mathf.Sin(Time.time * 15f) * 0.2f;
+                    timerText.transform.localScale = new Vector3(pulse, pulse, 1f);
+                }
             }
             else
             {
                 timerFillImage.color = Color.white;
-                if (timerText != null) timerText.color = Color.white;
+                if (timerText != null)
+                {
+                    timerText.color = Color.white;
+                    timerText.transform.localScale = Vector3.one;
+                }
             }
         }
     }

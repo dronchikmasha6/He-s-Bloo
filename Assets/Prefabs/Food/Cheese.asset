@@ -19,3 +19,7 @@ MonoBehaviour:
   - MilkProduct
   - Yellow
   isJoker: 0
+  isTimeBonus: 0
+  timeToAdd: 10
+  isTrash: 0
+  monsterFormSprite: {fileID: -3344863180091554028, guid: a353c3d9ac7069340a33e26d6792c576, type: 3}

@@ -16,6 +16,8 @@ public class GameManager : MonoBehaviour
     [HideInInspector] public int score = 0;
     [HideInInspector] public int totalMistakes = 0;
 
+    private bool isTicking = false;
+
     private void Awake()
     {
         if (Instance == null) Instance = this;
@@ -33,6 +35,24 @@ public class GameManager : MonoBehaviour
         {
             currentTime -= Time.deltaTime;
             UIManager.Instance.UpdateTimer(currentTime, gameTime);
+
+            // ÀŒ√» ¿ “» ¿Õ‹ﬂ
+            if (currentTime <= 10f && currentTime > 0f)
+            {
+                if (!isTicking)
+                {
+                    if (AudioManager.Instance != null) AudioManager.Instance.StartTickSound();
+                    isTicking = true;
+                }
+            }
+            else
+            {
+                if (isTicking)
+                {
+                    if (AudioManager.Instance != null) AudioManager.Instance.StopTickSound();
+                    isTicking = false;
+                }
+            }
 
             if (currentTime <= 0)
             {
@@ -80,13 +100,21 @@ public class GameManager : MonoBehaviour
         if (currentTime > gameTime) currentTime = gameTime;
 
         if (UIManager.Instance != null) UIManager.Instance.AnimateTimer();
+
+        if (currentTime > 10f && isTicking)
+        {
+            if (AudioManager.Instance != null) AudioManager.Instance.StopTickSound();
+            isTicking = false;
+        }
     }
 
     public void EndGame(string reason)
     {
         if (currentState == GameState.GameOver) return;
+
         currentState = GameState.GameOver;
 
+        if (AudioManager.Instance != null) AudioManager.Instance.StopTickSound();
         if (AudioManager.Instance != null) AudioManager.Instance.PlaySFX(AudioManager.Instance.gameOverSound);
 
         Debug.Log("»„‡ ÓÍÓÌ˜ÂÌ‡: " + reason);

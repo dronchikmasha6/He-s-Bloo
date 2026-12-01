@@ -19,3 +19,7 @@ MonoBehaviour:
   - Sweet
   - Dessert
   isJoker: 0
+  isTimeBonus: 0
+  timeToAdd: 10
+  isTrash: 0
+  monsterFormSprite: {fileID: 1944928087158344311, guid: 3d1e34af9e1727646823dc0710cb657d, type: 3}

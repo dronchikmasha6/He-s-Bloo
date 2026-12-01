@@ -153,7 +153,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ef51d2b3888e31418a83ffa1109801b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShakeableBox
-  shakeThreshold: 20
+  shakeThreshold: 5
   maxItems: 1
   closedBoxSprite: {fileID: 326595668090737659, guid: 27dbac142863ae54d8700e3ec0cd7112, type: 3}
   openBoxSprite: {fileID: -3088991276407831333, guid: 009df9632543a5341ba8b140424d5869, type: 3}
