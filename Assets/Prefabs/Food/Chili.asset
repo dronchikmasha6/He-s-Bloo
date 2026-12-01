@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f6737f46b607894e8f3b645134f9cd5, type: 3}
+  m_Name: Chili
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  itemName: Chili
+  icon: {fileID: -3714129548747480288, guid: 9044887cbfd1e2a42906bf93591ca512, type: 3}
+  tags:
+  - Red
+  - Spicy
+  - Vegetable
+  isJoker: 0
+  isTimeBonus: 0
+  timeToAdd: 10
+  isTrash: 0
